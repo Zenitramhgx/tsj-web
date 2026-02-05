@@ -1,37 +1,65 @@
-import * as React from 'react';
 import Card from '@mui/material/Card';
 import CardMedia from '@mui/material/CardMedia';
 import CardContent from '@mui/material/CardContent';
+import { useNavigate, useLocation } from 'react-router-dom';
+import './index.css';
 
-import Typography from '@mui/material/Typography';
+export default function UnidadAcademicaCard({ unidadInfo, redirectTo }) {
+  const navigate = useNavigate();
+  const location = useLocation();
 
-import './index.css'
+  const toSlug = (str) =>
+    str
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, '-');
 
+  const handleRedirect = () => {
+    if (!unidadInfo?.name) return;
 
+    if (location.pathname === '/unidadesAcademicas') return;
 
+    const basePath =
+      redirectTo === 'investigacion'
+        ? '/investigacion'
+        : '/unidadesAcademicas';
 
-export default function UnidadAcademicaCard({unidadInfo}) {
-
+    const slug = toSlug(unidadInfo.name);
+    navigate(`${basePath}/${slug}`);
+  };
 
   return (
-    <Card id='CardUnidad' sx={{minWidth:250, maxWidth: 300, height: '100%', display: 'flex', flexDirection: 'column' }}>
-
+    <Card
+      id="CardUnidad"
+      onClick={handleRedirect}
+      sx={{
+        minWidth: 250,
+        maxWidth: 300,
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        cursor: location.pathname === '/unidadesAcademicas' ? 'default' : 'pointer',
+        transition: 'transform 0.3s ease',
+        '&:hover': {
+          transform:
+            location.pathname === '/unidadesAcademicas' ? 'none' : 'scale(1.03)',
+        },
+      }}
+    >
       <CardMedia
         component="img"
         height="194"
         image={unidadInfo.image}
-        alt="undiad academica photo"
+        alt="unidad academica photo"
       />
       <CardContent sx={{ flexGrow: 1 }}>
-        <div className='unidadCardInfoContainer'>
-            <h2>{unidadInfo.name}</h2>
-            <p>{unidadInfo.address}</p>
-            <p>{unidadInfo.email}</p>
-            <p>{unidadInfo.phone}</p>
+        <div className="unidadCardInfoContainer">
+          <h2>{unidadInfo.name}</h2>
+          <p>{unidadInfo.address}</p>
+          <p>{unidadInfo.email}</p>
+          <p>{unidadInfo.phone}</p>
         </div>
       </CardContent>
-
-
     </Card>
   );
 }

@@ -54,7 +54,9 @@ export default function DrawerAppBar(props: Props) {
   const openSobreTsj = Boolean(anchorSobreTsj);
 
   const [anchorNormatividad, setAnchorNormatividad] = useState<null | HTMLElement>(null);
+  const [anchorEdcore, setAnchorEdcore] = useState<null | HTMLElement>(null);
   const openNormatividad = Boolean(anchorNormatividad);
+  const openEdcore = Boolean(anchorEdcore);
 
   const [anchorUser, setAnchorUser] = useState<null | HTMLElement>(null);
   const openUser = Boolean(anchorUser);
@@ -81,6 +83,13 @@ export default function DrawerAppBar(props: Props) {
     setAnchorNormatividad(null);
   };
 
+  const handleClickEdcore = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEdcore(event.currentTarget);
+  };
+
+  const handleCloseEdcore = () => {
+    setAnchorEdcore(null);
+  };
 
   const handleClickUser = ( event: React.MouseEvent<HTMLButtonElement> ) => {
     setAnchorUser(event.currentTarget);
@@ -322,6 +331,58 @@ export default function DrawerAppBar(props: Props) {
                 Transparencia
               </MenuItem>
             </Menu>
+            <Button
+              key={"Edcore"}
+              sx={{ color: "#fff", fontFamily: "madaniArabicMedium" }}
+              id="basic1-button"
+              aria-controls={openEdcore ? "edcore-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={openEdcore ? "true" : undefined}
+              onClick={handleClickEdcore}
+            >
+              Edcore
+            </Button>
+            <Menu
+              id="edcore-menu"
+              anchorEl={anchorEdcore}
+              open={openEdcore}
+              onClose={handleCloseEdcore}
+              slotProps={{
+                list: {
+                  "aria-labelledby": "basic1-button",
+                },
+              }}
+            >
+              <MenuItem
+                component='a'
+                href='https://edcore.tecmm.mx/core/login.jsp?panel=Administrativos'
+                onClick={handleCloseEdcore}
+              >
+                Administrativos
+              </MenuItem>
+              <MenuItem
+                component='a'
+                href='https://edcore.tecmm.mx/alum/login.jsp'
+                onClick={handleCloseEdcore}
+              >
+                Alumnos
+              </MenuItem>
+              <MenuItem
+                component='a'
+                href='https://edcore.tecmm.mx/core/login.jsp?panel=Docentes'
+                onClick={handleCloseEdcore}
+              >
+                Docentes
+              </MenuItem>
+            </Menu>
+            <Button
+              key={"investigacion"}
+              sx={{ color: "#fff", fontFamily: "madaniArabicMedium" }}
+              component='a'
+              href='/investigacion'
+            >
+              Investigación
+            </Button>
           </Box>
 
             {auth && (

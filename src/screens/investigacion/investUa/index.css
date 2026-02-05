@@ -1,0 +1,184 @@
+.invest-wrapper {
+    width: 100%;
+    background-color: #f8f8f8;
+    overflow: hidden;
+}
+
+.invest-header {
+    position: relative;
+    width: 100%;
+    height: 45vh;
+    overflow: hidden;
+}
+
+.invest-header-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.invest-header-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.invest-header-title {
+    color: #fff;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: "Madani Bold";
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.invest-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.invest-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 0;
+    transition: background 0.3s ease;
+}
+
+.purple-bg {
+    background-color: rgba(51, 23, 156, 0.1);
+}
+
+.grey-bg {
+    background-color: rgba(216, 216, 216, 0.3);
+}
+
+.invest-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 80%;
+    max-width: 1200px;
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.invest-photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 300px;
+}
+
+.invest-photo {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.invest-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+}
+
+.invest-buttons a {
+    background-color: var(--navyBlue);
+    color: #fff;
+    text-align: center;
+    padding: 0.7rem 0;
+    border-radius: 6px;
+    font-family: "Madani Bold";
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.invest-buttons a:hover {
+    background-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.invest-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.invest-name {
+    font-family: "Madani Bold";
+    color: var(--navyBlue);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.invest-desc {
+    font-family: "Madani Regular";
+    color: #333;
+    text-align: justify;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.invest-paragraph {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 992px) {
+    .invest-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .invest-photo {
+        width: 200px;
+        height: 250px;
+    }
+
+    .invest-info {
+        text-align: center;
+    }
+}
+
+.no-data-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    text-align: center;
+    gap: 1.5rem;
+    background-color: #f8f8f8;
+}
+
+.no-data-section h2 {
+    font-family: "Madani Bold";
+    color: var(--navyBlue);
+    font-size: 1.6rem;
+}
+
+.back-button {
+    background-color: var(--navyBlue);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    font-family: "Madani Bold";
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: var(--blue);
+    transform: translateY(-2px);
+}
