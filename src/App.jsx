@@ -6,7 +6,7 @@ import OfertaCarrera from './screens/ofertaEducativa/OfertaCarrera'
 import { UnidadesAcademicas } from './screens/unidadesAcademicas'
 import { Noticias } from './screens/sobreTSJ/noticias/index'
 import Noticia from './screens/sobreTSJ/noticias/Noticia'
-import Navbar from './components/navbar'
+// import Navbar from './components/navbar'
 import { ValidadorCredenciales } from './screens/validadorCredenciales'
 import {Ordenamientos} from './screens/normatividad/ordenamientos'
 import JuntaGobierno from './screens/normatividad/juntaGobierno/JuntaGobierno'
@@ -29,10 +29,11 @@ import { EnConstruccion } from './screens/enConstruccion'
 import { CredencialesAlumnos } from './screens/credencialesAlumnos'
 import ComiteTransparencia from './screens/normatividad/organosTecnicos/ComiteTransparencia'
 import GrupoInter from './screens/normatividad/organosTecnicos/GrupoInter'
-import { Presentacion } from './screens/presentacion'
+// import { Presentacion } from './screens/presentacion'
 import { Presentation2 } from './screens/presentation2'
-
-
+import { Investigacion } from './screens/investigacion'
+import InvestUA from './screens/investigacion/investUa'
+import Validaciones from './screens/validacion/index'
 
 function App() {
   // const location = useLocation();
@@ -72,18 +73,15 @@ function App() {
           <Route path="/organos-tecnicos/comite-de-transparencia" element={<ComiteTransparencia />} />
           <Route path="/organos-tecnicos/grupo-interdisciplinario" element={<GrupoInter />} />
           <Route path="/quienes-somos" element={<QuienesSomos />} />
+          <Route path="/investigacion" element={<Investigacion />} />
+          <Route path="/investigacion/:unidad" element={<InvestUA />} />
           {/* <Route path="/credenciales" element={<Credenciales />} /> */}
-
           <Route path="/contraloria-social" element={<ContraloriaSocial />} />
           <Route path="/login" element={<Login />} />
           <Route path="/enConstruccion" element={<EnConstruccion />} />
+          <Route path="/validaciones/:uuid" element={<Validaciones />} />
           {/* <Route path="/presentacion" element={<Presentacion />} /> */}
           <Route path="/presentacion" element={<Presentation2/>} />
-
-
-
-
-
           <Route
             path="/credencialesAdmins" 
             element={
@@ -92,7 +90,6 @@ function App() {
               </PrivateRoute>
             } 
           />
-
           <Route
             path="/credencialesAlumnos"
             element={
@@ -101,10 +98,7 @@ function App() {
               </PrivateRoute>
             }
           />
-
           {/* <Route path="/credencialesAlumnos" element={<PrivateRoute> <CredencialesAlumnos /> </PrivateRoute>} /> */}
-
-
         </Routes>
       {/* </div> */}
     </div>

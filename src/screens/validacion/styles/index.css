@@ -1,0 +1,142 @@
+.firma-doc-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    padding-top: 100px;
+    /* Espacio para el navbar */
+    background-color: #f5f5f5;
+}
+
+.firma-doc-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 32px 48px;
+    max-width: 700px;
+    width: 100%;
+    position: relative;
+}
+
+.firma-doc-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.firma-doc-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.firma-doc-logo img {
+    height: 80px;
+    width: auto;
+}
+
+.firma-doc-heading {
+    text-align: center;
+    color: #33179c;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.firma-doc-section {
+    margin-bottom: 24px;
+}
+
+.firma-doc-section-title {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.firma-doc-field {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: flex-start;
+}
+
+.firma-doc-label {
+    color: #666666;
+    font-size: 14px;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.firma-doc-value {
+    color: #333333;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.firma-doc-value-wrap {
+    word-break: break-all;
+    line-height: 1.6;
+}
+
+.firma-doc-watermark {
+    display: flex;
+    justify-content: center;
+    margin: 32px 0;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.firma-doc-watermark img {
+    height: 80px;
+    width: auto;
+}
+
+.firma-doc-footer {
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+.firma-doc-footer a {
+    color: #33179c;
+    text-decoration: none;
+}
+
+.firma-doc-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .firma-doc-container {
+        padding: 16px;
+        padding-top: 80px;
+    }
+
+    .firma-doc-card {
+        padding: 24px;
+    }
+
+    .firma-doc-logo img {
+        height: 60px;
+    }
+
+    .firma-doc-heading {
+        font-size: 20px;
+    }
+
+    .firma-doc-label {
+        min-width: 100px;
+        font-size: 13px;
+    }
+
+    .firma-doc-value {
+        font-size: 13px;
+    }
+}
